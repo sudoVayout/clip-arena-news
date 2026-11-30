@@ -360,7 +360,7 @@ def render_video(script, durations, quellen, tpl, fmt, out_path, cfg, seed="x"):
     tl, total = timeline(segs, durations, pause)
     pub = {q["id"]: q["herausgeber"] for q in quellen}
     bg = background(tpl, ICON_FUER_FORMAT.get(fmt, "diagramm"), seed)
-    icon = draw_icon(ICON_FUER_FORMAT.get(fmt, "diagramm"), 300, PALETTEN[tpl["palette"]])
+    icon = draw_icon(ICON_FUER_FORMAT.get(fmt, "diagramm"), 220, PALETTEN[tpl["palette"]])
     labels = {"hook": "", "fakt": "Fakt", "einordnung": "Einordnung", "urteil": "Urteil"}
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps),
            "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out_path]
@@ -387,8 +387,9 @@ def render_video(script, durations, quellen, tpl, fmt, out_path, cfg, seed="x"):
                 card.putalpha(card.getchannel("A").point(lambda v, e=e: int(v * e)))
             frame.alpha_composite(card, (int(pos[0] + (1 - e) * 160), int(pos[1])))
             if seg.get("rolle") == "hook" or tpl["layout"] == "karte_oben":
-                ic_y = card_box(tpl)[3] + 30
-                frame.alpha_composite(icon, (W - 360, min(ic_y, H - 640)))
+                # als „Sticker“ an der unteren Kartenecke, immer oberhalb der Untertitel (y ≈ 1300)
+                ic_y = min(card_box(tpl)[3] - 70, 1190 - icon.height)
+                frame.alpha_composite(icon, (W - icon.width - 50, ic_y))
             cache_bytes = frame.convert("RGB").tobytes()
             cache_key = key
             proc.stdin.write(cache_bytes)
