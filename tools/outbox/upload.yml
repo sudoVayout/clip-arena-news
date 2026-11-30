@@ -1,0 +1,34 @@
+# Clip Arena News – Veröffentlichung (läuft nur auf dem Übergabe-Zweig `outbox`).
+# YouTube: PRIVAT hochladen; YouTube schaltet laut Auftrag automatisch öffentlich (publishAt, Regel: frühestens 5 min).
+# Zugangsdaten nur aus den GitHub-Secrets dieses Repos (YT_UPLOAD_CLIENT_ID / _CLIENT_SECRET / _REFRESH_TOKEN).
+name: News Upload
+on:
+  push:
+    branches: [outbox]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: news-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: YouTube (privat, geplant öffentlich)
+        env:
+          YT_UPLOAD_CLIENT_ID: ${{ secrets.YT_UPLOAD_CLIENT_ID }}
+          YT_UPLOAD_CLIENT_SECRET: ${{ secrets.YT_UPLOAD_CLIENT_SECRET }}
+          YT_UPLOAD_REFRESH_TOKEN: ${{ secrets.YT_UPLOAD_REFRESH_TOKEN }}
+        run: python3 outbox/youtube_upload.py outbox
+      - name: Ergebnis sichern
+        if: always()
+        run: |
+          git config user.name "clip-arena-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outbox/ergebnis.json
+          if ! git diff --cached --quiet; then git commit -q -m "Upload-Ergebnis $(date -u +%Y-%m-%dT%H:%MZ)" && git push; fi

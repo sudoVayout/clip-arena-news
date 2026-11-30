@@ -1,0 +1,32 @@
+# Clip Arena News – tägliche Messung (Aufrufe + Zuschauerbindung) der hochgeladenen Shorts.
+# Läuft auf main, schreibt data/metriken.json. Zugangsdaten nur aus GitHub-Secrets. Kosten: 0 €.
+name: News Messen
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: news-messen
+  cancel-in-progress: false
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Messen
+        env:
+          YT_UPLOAD_CLIENT_ID: ${{ secrets.YT_UPLOAD_CLIENT_ID }}
+          YT_UPLOAD_CLIENT_SECRET: ${{ secrets.YT_UPLOAD_CLIENT_SECRET }}
+          YT_UPLOAD_REFRESH_TOKEN: ${{ secrets.YT_UPLOAD_REFRESH_TOKEN }}
+        run: python3 tools/metrics/youtube_metrics.py
+      - name: Ergebnis sichern
+        run: |
+          git config user.name "clip-arena-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/metriken.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -q -m "Messung $(date -u +%Y-%m-%d)"; for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 5; done; fi

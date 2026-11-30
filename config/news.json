@@ -1,0 +1,221 @@
+{
+ "_hinweis": "Betriebs-Einstellungen von Clip Arena News. Verbindliche Grenzen stehen in config/rules.json (Werte hier dürfen nur strenger sein).",
+ "notaus": false,
+ "_notaus_hinweis": "true = sofort alles anhalten (kein Themenabruf, kein Video, kein Upload).",
+ "timezone": "Europe/Berlin",
+ "laufzeiten_lokal": [
+  "10:37",
+  "19:13"
+ ],
+ "shorts_pro_tag_max": 3,
+ "shorts_pro_lauf_max": 2,
+ "formate": {
+  "pc_check": {
+   "aktiv": true,
+   "titel": "Setup/PC-Check"
+  },
+  "creator_news": {
+   "aktiv": true,
+   "titel": "Creator-News"
+  },
+  "lifestyle": {
+   "aktiv": false,
+   "titel": "Creator-Lifestyle",
+   "_hinweis": "erst nach stabilem Betrieb der ersten zwei Formate"
+  },
+  "zahlen": {
+   "aktiv": false,
+   "titel": "Zahlen-Shorts"
+  },
+  "preis_alarm": {
+   "aktiv": false,
+   "titel": "Tech-Preis-Alarm"
+  }
+ },
+ "themen": {
+  "max_alter_h": 72,
+  "dubletten_tage": 30,
+  "aehnlichkeit_dublette": 0.5,
+  "cluster_fenster_h": 72,
+  "max_kandidaten_je_lauf": 6,
+  "pc_stichwoerter": [
+   "gaming-pc",
+   "gaming pc",
+   "pc-edition",
+   "edition",
+   "setup",
+   "komplett-pc",
+   "rechner",
+   "grafikkarte",
+   "rtx",
+   "radeon",
+   "ryzen",
+   "core ultra",
+   "konfiguration"
+  ],
+  "meilensteine_abos": [
+   100000,
+   250000,
+   500000,
+   1000000,
+   1500000,
+   2000000,
+   2500000,
+   3000000,
+   4000000,
+   5000000,
+   7500000,
+   10000000
+  ],
+  "gewichtung": {
+   "neuigkeit": 0.4,
+   "interesse": 0.35,
+   "passung": 0.25
+  }
+ },
+ "laenge": {
+  "min_s": 30,
+  "max_s": 60,
+  "ziel_woerter": [
+   80,
+   130
+  ]
+ },
+ "skript": {
+  "engines": [
+   "claude",
+   "ollama"
+  ],
+  "claude_modell": null,
+  "ollama_modell": "qwen2.5:7b-instruct",
+  "ollama_url": "http://127.0.0.1:11434",
+  "max_versuche": 2,
+  "verbotene_floskeln": [
+   "in diesem video",
+   "heute schauen wir",
+   "willkommen zurück",
+   "lass uns eintauchen",
+   "abonnier",
+   "vergiss nicht",
+   "like und",
+   "na, was geht",
+   "hey leute",
+   "hallo zusammen",
+   "ohne große umschweife",
+   "schnall dich an",
+   "du wirst nicht glauben"
+  ]
+ },
+ "faktencheck": {
+  "engines": [
+   "claude",
+   "ollama"
+  ]
+ },
+ "transkript": {
+  "engine": "faster-whisper",
+  "modell": "small",
+  "compute_type": "int8",
+  "sprache": "de"
+ },
+ "stimme": {
+  "engine": "piper",
+  "modell": "de_DE-thorsten-medium",
+  "_lizenz": "Thorsten-Voice-Datensatz CC0, Basismodell rdh CC0 (siehe docs/LIZENZEN.md)",
+  "length_scale": 0.92,
+  "satzpause_s": 0.18,
+  "engines": [
+   "qwen3",
+   "piper"
+  ],
+  "qwen": {
+   "python": ".venv-tts/bin/python",
+   "modell": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+   "referenz": "assets/stimme/moderator_referenz.wav",
+   "seed": 11,
+   "_lizenz": "Qwen3-TTS Apache 2.0; Referenzstimme synthetisch per Beschreibung entworfen (keine echte Person)"
+  },
+  "tempo": {
+   "qwen3": 1.04,
+   "piper": 1.0
+  },
+  "aussprache": {
+   "_hinweis": "So werden Namen gesprochen (Untertitel behalten die richtige Schreibweise). Angaben des Eigentümers 29.11.2026.",
+   "nooreax": "No-reax",
+   "Papaplatte": "Papa Platte",
+   "Trymacs": "Trai-mäx",
+   "Zarbex": "Zarbex"
+  }
+ },
+ "schnitt": {
+  "aufloesung": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "crf": 21,
+  "max_bitrate": "5M",
+  "untertitel": {
+   "y": 1300,
+   "max_woerter": 1,
+   "max_zeichen": 14,
+   "groesse": 118,
+   "kontur": 7,
+   "schatten": 5,
+   "grossbuchstaben": true,
+   "aufploppen_ms": 90
+  },
+  "schrift": "Inter Black",
+  "farben": {
+   "text": "#FFFFFF",
+   "kontur": "#000000",
+   "highlight": "#FF2A36",
+   "betonung": {
+    "lila": "#FF2A36",
+    "rot": "#FFC21A",
+    "gruen": "#2BE04A",
+    "blau": "#3D8BFF"
+   },
+   "_hinweis": "Markenfarben Clip Arena (Logo: Rot/Weiß/Schwarz). Schlüssel = Kategorien im Skript: lila=Namen/Zahlen (Markenrot), rot=Konflikt (Gelb), gruen=Wendung, blau=Dinge/Orte."
+  },
+  "kopfzeile": false,
+  "hook_einblendung": false,
+  "moderator": {
+   "aktiv": true,
+   "ordner": "assets/moderator",
+   "posen": [
+    "verschraenkt",
+    "zeigt",
+    "jubelt",
+    "nachdenklich",
+    "schulterzucken"
+   ],
+   "hoehe": 600,
+   "x": -30,
+   "einfliegen_s": 0.32,
+   "einsaetze": [
+    "hook",
+    "urteil"
+   ]
+  },
+  "segment_pause_s": 0.12
+ },
+ "veroeffentlichung": {
+  "modus": "automatisch",
+  "_modus_hinweis": "automatisch (Eigentümer 30.11.2026): privat hochladen, YouTube schaltet nach youtube_oeffentlich_nach_min öffentlich. freigabe: Entwürfe warten auf 'bin/clip-arena-news freigeben <id>', ohne Freigabe nach 24 h verworfen.",
+  "youtube_oeffentlich_nach_min": 5,
+  "youtube_kategorie": "24",
+  "max_hashtags": 6,
+  "affiliate_links": [],
+  "_affiliate_hinweis": "Affiliate-Links nur mit Kennzeichnung „Werbung“ (wird automatisch ergänzt)."
+ },
+ "bericht": {
+  "issue_abends": true,
+  "abend_ab_lokal": "18:00"
+ },
+ "lernen": {
+  "min_videos_je_gruppe": 4,
+  "gewicht_min": 0.8,
+  "gewicht_max": 1.25
+ }
+}

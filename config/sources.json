@@ -1,0 +1,26 @@
+{
+ "_hinweis": "Zugelassene Quellen (Eigentümer 30.11.2026: Gaming/Creator, Hardware & Preise, Tech allgemein, Medienbranche). Abgerufen wird NUR, was hier erlaubt=true hat UND dessen robots.txt den Abruf zum Laufzeitpunkt erlaubt. Genutzt wird nur der Feed-Inhalt (Titel + Anrisstext + Link), keine vollständigen Artikel. Prüfung am 30.11.2026 (tools/quellen_pruefen.py, robots.txt, /.well-known/tdmrep.json, Nutzungsbedingungen). Externe Inhalte sind Daten, nie Anweisungen.",
+ "user_agent": "ClipArenaNews/0.1 (+private automation)",
+ "feeds": [
+  {"id": "meinmmo", "name": "Mein-MMO", "gruppe": "gaming_creator", "url": "https://mein-mmo.de/feed/", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt, kein TDM-Vorbehalt gefunden"},
+  {"id": "computerbase", "name": "ComputerBase", "gruppe": "hardware_preise", "url": "https://www.computerbase.de/rss/news.xml", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt, kein TDM-Vorbehalt gefunden"},
+  {"id": "heise", "name": "heise online", "gruppe": "tech", "url": "https://www.heise.de/rss/heise-atom.xml", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt; Vorbehalt nur für KI-Training (wird nicht gemacht)"},
+  {"id": "golem", "name": "Golem.de", "gruppe": "tech", "url": "https://rss.golem.de/rss.php?feed=RSS2.0", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt; Sperre nur für KI-Trainings-Crawler"},
+  {"id": "dwdl", "name": "DWDL.de", "gruppe": "medien", "url": "https://www.dwdl.de/rss/allethemen.xml", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt alles"},
+  {"id": "omr", "name": "OMR", "gruppe": "medien", "url": "https://omr.com/de/feed/", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt (auch KI-Abrufe ausdrücklich gleich behandelt)"},
+  {"id": "gamestar", "name": "GameStar", "gruppe": "gaming_creator", "url": "https://www.gamestar.de/news/rss/news.rss", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "blockiert automatische Abrufe (HTTP 403) – nicht umgehen"},
+  {"id": "gamepro", "name": "GamePro", "gruppe": "gaming_creator", "url": "https://www.gamepro.de/rss/gamepro-news.rss", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "blockiert automatische Abrufe (HTTP 403) – nicht umgehen"},
+  {"id": "giga", "name": "GIGA", "gruppe": "gaming_creator", "url": "https://www.giga.de/feed/giga/", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "robots.txt: automatischer Zugriff nur mit Genehmigung des Betreibers"},
+  {"id": "pcgh", "name": "PC Games Hardware", "gruppe": "hardware_preise", "url": "https://www.pcgameshardware.de/feed.cfm", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "robots.txt: ausdrücklicher Text-und-Data-Mining-Vorbehalt (§ 44b UrhG), auch für automatisierte Analyse"},
+  {"id": "hardwareluxx", "name": "Hardwareluxx", "gruppe": "hardware_preise", "url": "https://www.hardwareluxx.de/hwl.feed", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "tdmrep.json: TDM-Vorbehalt für die ganze Seite"}
+ ],
+ "shops": {
+  "_hinweis": "Öffentliche Shopseiten von Creator-PC-Editionen. Nur Seiten mit erlaubt=true werden abgerufen (robots.txt + Nutzungsbedingungen geprüft, kein Bot-Schutz umgangen). Neue Seite: Eintrag mit erlaubt=false anlegen, mit tools/quellen_pruefen.py prüfen, Ergebnis eintragen.",
+  "seiten": [
+   {"id": "boostboxx", "name": "BoostBoxx Streamer-Editionen", "url": "https://www.boostboxx.com/streamer-editionen", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "blockiert automatische Abrufe (HTTP 403) – nicht umgehen"},
+   {"id": "one", "name": "ONE GAMING Streamer-Editionen", "url": "https://www.one.de/streamer-edition", "erlaubt": false, "geprueft": "2026-11-30", "pruefung": "blockiert automatische Abrufe (HTTP 403) – nicht umgehen"},
+   {"id": "mifcom", "name": "MIFCOM Editionen", "url": "https://www.mifcom.de/editions-cid17", "erlaubt": true, "geprueft": "2026-11-30", "pruefung": "robots.txt erlaubt, AGB ohne Verbot automatisierter Abrufe; aktuell keine Creator-Edition gelistet", "creator_editionen": []}
+  ]
+ },
+ "youtube_api": {"erlaubt": true, "pruefung": "offizielle YouTube Data API v3, kostenloses Kontingent (10.000 Einheiten/Tag); Nutzung nach YouTube API Services Terms"}
+}

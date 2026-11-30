@@ -1,0 +1,6 @@
+# Menschlichere Stimme: Qwen3-TTS (Apache 2.0), läuft auf der CPU. Separate Umgebung (.venv-tts), da groß (~1 GB + Modell).
+# python3 -m venv .venv-tts
+# .venv-tts/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+# .venv-tts/bin/pip install -r requirements-tts.txt
+qwen-tts>=0.1
+soundfile

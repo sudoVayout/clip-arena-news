@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+cache/
+models/
+*.wav
+.env
+.venv
+!assets/stimme/*.wav
+.venv-tts
+
+# Clip Arena News
+*.mp4
+data/*.tmp

@@ -1,0 +1,5 @@
+# Alle Pakete kostenlos/Open Source. Installation: python3 -m pip install -r requirements.txt
+faster-whisper>=1.1      # MIT – lokales Transkript
+piper-tts>=1.2           # MIT – lokale Sprecherstimme
+numpy>=1.26
+pillow>=10             # HPND (frei) – Design-Elemente (Rahmen, Maske, Balken)

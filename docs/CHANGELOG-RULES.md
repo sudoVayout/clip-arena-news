@@ -1,0 +1,10 @@
+# Änderungsprotokoll verbindlicher Regeln (Clip Arena News)
+
+Nur der Eigentümer darf Regeln ändern. Jede Änderung an `config/rules.json`, `config/rights.json` oder
+`src/news/rules.py` braucht hier eine neue Zeile mit dem neuen Fingerabdruck (`bin/clip-arena-news fingerabdruck`).
+Ohne passenden Eintrag startet kein Lauf und die Tests schlagen fehl.
+
+| Datum | Regel | Alt | Neu | Freigabe | Fingerabdruck |
+|---|---|---|---|---|---|
+| 2026-11-30 | Erstfassung | – | 0 € Zusatzkosten; nur belegte Fakten (Quelle je Aussage, News ≥ 2 unabhängige Quellen); zweiter, getrennter Faktencheck (Abweichung = verwerfen); keine privaten Infos/Gerüchte/erfundenen Zitate; Stimme/Figur nie echte Person, Creator sprechen nie selbst; keine fremden Bilder/Logos ohne Eintrag in rights.json; Websites nur mit Erlaubnis (robots.txt/AGB/TDM); Affiliate nur mit „Werbung“; Vorlagen rotieren; keine Secrets, kein Railway/AWS/Azure; 30–60 s, 9:16; erst privat hochladen | Eigentümer (Auftrag vom 30.11.2026) | – |
+| 2026-11-30 | Veröffentlichung | Freigabe jeden Abend durch den Eigentümer, sonst nach 24 h verwerfen | **automatisch**: privat hochladen, YouTube schaltet nach 5 min öffentlich – nur mit bestandenem Faktencheck und bestandener Qualitätsprüfung (Modus „freigabe“ bleibt umschaltbar) | Eigentümer (Chat 30.11.2026: „automatische Freigabe, keine Bestätigung von mir notwendig“) | Fingerabdruck: d7b8a61f5b69 |

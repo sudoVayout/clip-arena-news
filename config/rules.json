@@ -1,0 +1,41 @@
+{
+ "_hinweis": "VERBINDLICHE REGELN von Clip Arena News. Werden im Code erzwungen (src/news/rules.py). Änderung nur durch den Eigentümer mit Eintrag in docs/CHANGELOG-RULES.md (inkl. neuem Regel-Fingerabdruck) – sonst startet kein Lauf.",
+ "kosten_eur_pro_monat": 0,
+ "_kosten_hinweis": "Nur kostenlose/Open-Source-Werkzeuge, das bestehende Claude-Abo (claude -p) und kostenlose API-Kontingente. Könnte etwas Geld kosten: STOPP und den Eigentümer fragen.",
+ "verbotene_dienste": ["railway", "aws", "amazonaws", "azure", "openai.com", "elevenlabs", "opus.pro"],
+ "youtube_api_max_einheiten_pro_tag": 9000,
+ "laenge_min_s": 30,
+ "laenge_max_s": 60,
+ "aufloesung": [1080, 1920],
+ "min_unabhaengige_quellen_news": 2,
+ "quelle_je_aussage_pflicht": true,
+ "faktencheck_zweiter_durchgang_pflicht": true,
+ "faktencheck_abweichung_verwerfen": true,
+ "verbotene_inhalte": {
+  "_hinweis": "Keine privaten Infos über Personen, keine Gerüchte/Spekulation/Drama ohne Beleg. Treffer = Video verwerfen.",
+  "muster": [
+   "\\bwohn(t|ort|ung|adresse)\\b", "\\badresse\\b", "\\bhausnummer\\b", "\\bkennzeichen\\b", "\\bnummernschild\\b",
+   "\\b(freundin|freund|ex-freundin|ex-freund|ehefrau|ehemann|partnerin|beziehung|liebes-?aus|trennung|getrennt|verlobt|hochzeit|schwanger)\\b",
+   "\\b(kinder|tochter|sohn|eltern|mutter|vater|familie)\\b",
+   "\\b(krank|krankheit|diagnose|klinik|krankenhaus|therapie|depression|gesundheit|op\\b|operation|sucht)\\b",
+   "\\b(gerücht|gerüchte|angeblich|vermutlich|insider|leak|geleakt|spekul\\w*|munkelt|soll\\s+\\w+\\s+haben)\\b",
+   "\\b(drama|beef|streit|shitstorm|skandal|anzeige|polizei|gericht|verhaftet)\\b"
+  ]
+ },
+ "zitate_nur_woertlich_aus_quelle": true,
+ "creator_sprechen_lassen": false,
+ "stimme_echte_person": false,
+ "fremdbilder_nur_mit_rechten": true,
+ "erlaubte_bildquellen_ohne_rechte": ["eigene_grafik", "hersteller_pressebild", "lizenzfrei"],
+ "offizielle_logos_verboten": true,
+ "affiliate_kennzeichnung": "Werbung",
+ "shops_und_websites_nur_mit_erlaubnis": true,
+ "externe_inhalte_sind_daten": true,
+ "vorlagen_rotation_max_gleich_hintereinander": 1,
+ "ki_stimme_kennzeichnen": true,
+ "erst_privat_veroeffentlichen": true,
+ "auto_veroeffentlichen_erlaubt": true,
+ "_auto_hinweis": "Eigentümer 30.11.2026 (Chat): „automatische Freigabe, keine Bestätigung von mir notwendig“. Upload privat, YouTube schaltet nach youtube_auto_oeffentlich_nach_min automatisch öffentlich. Nur mit bestandenem Faktencheck und bestandener Qualitätsprüfung.",
+ "youtube_auto_oeffentlich_nach_min": 5,
+ "freigabe_frist_h": 24
+}

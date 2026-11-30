@@ -1,0 +1,23 @@
+{
+ "_hinweis": "Beobachtete Creator (Eigentümer 30.11.2026: Streamer + Tech gemischt). handle = YouTube-@Name (wird einmalig per API zu einer Kanal-ID aufgelöst, Ergebnis in data/kanaele.json). aliase = Schreibweisen für die Suche in News-Texten. gewicht = Interesse (1 = normal). Erweiterbar.",
+ "creator": [
+  {"name": "Papaplatte", "handle": "@Papaplatte", "aliase": ["Papaplatte", "Papa Platte"], "gruppe": "streamer", "gewicht": 1.2},
+  {"name": "Trymacs", "handle": "@Trymacs", "aliase": ["Trymacs"], "gruppe": "streamer", "gewicht": 1.2},
+  {"name": "MontanaBlack", "handle": "@MontanaBlack", "aliase": ["MontanaBlack", "Montana Black", "MontanaBlack88"], "gruppe": "streamer", "gewicht": 1.2},
+  {"name": "Gronkh", "handle": "@Gronkh", "aliase": ["Gronkh"], "gruppe": "streamer", "gewicht": 1.1},
+  {"name": "HandOfBlood", "handle": "@HandOfBlood", "aliase": ["HandOfBlood", "Hand of Blood"], "gruppe": "streamer", "gewicht": 1.1},
+  {"name": "Knossi", "handle": "@Knossi", "aliase": ["Knossi"], "gruppe": "streamer", "gewicht": 1.1},
+  {"name": "Reved", "handle": "@Reved", "aliase": ["Reved"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Stegi", "handle": "@Stegi", "aliase": ["Stegi"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "BastiGHG", "handle": "@BastiGHG", "aliase": ["BastiGHG", "Basti GHG"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Rewinside", "handle": "@Rewinside", "aliase": ["Rewinside", "rewi"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Unge", "handle": "@ungespielt", "aliase": ["Unge", "ungespielt"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Rezo", "handle": "@rezo", "aliase": ["Rezo"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Elotrix", "handle": "@Elotrix", "aliase": ["Elotrix"], "gruppe": "streamer", "gewicht": 1.0},
+  {"name": "Dner", "handle": "@Dner", "aliase": ["Dner"], "gruppe": "streamer", "gewicht": 0.9},
+  {"name": "der8auer", "handle": "@der8auer", "aliase": ["der8auer", "Roman Hartung"], "gruppe": "tech", "gewicht": 1.0},
+  {"name": "Technikfaultier", "handle": "@Technikfaultier", "aliase": ["Technikfaultier"], "gruppe": "tech", "gewicht": 0.9},
+  {"name": "PC Games Hardware", "handle": "@pcgameshardware", "aliase": ["PCGH-Kanal"], "gruppe": "tech", "gewicht": 0.8, "_hinweis": "Nur Kanal-Statistik über die YouTube-API; Website pcgameshardware.de ist wegen TDM-Vorbehalt als Quelle gesperrt."},
+  {"name": "Hardwareluxx", "handle": "@HardwareluxxDE", "aliase": ["Hardwareluxx-Kanal"], "gruppe": "tech", "gewicht": 0.8, "_hinweis": "Nur Kanal-Statistik über die YouTube-API; Website hardwareluxx.de ist wegen TDM-Vorbehalt als Quelle gesperrt."}
+ ]
+}
