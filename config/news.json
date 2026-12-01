@@ -132,9 +132,9 @@
   "qwen": {
    "python": ".venv-tts/bin/python",
    "modell": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "referenz": "assets/stimme/moderator_referenz.wav",
+   "referenz": "assets/stimme/kanal_stimme_v2.wav",
    "seed": 11,
-   "_lizenz": "Qwen3-TTS Apache 2.0; Referenzstimme synthetisch per Beschreibung entworfen (keine echte Person)"
+   "_lizenz": "Qwen3-TTS Apache 2.0; Referenz kanal_stimme_v2 synthetisch per Beschreibung entworfen (keine echte Person)"
   },
   "tempo": {
    "qwen3": 1.04,
@@ -162,7 +162,7 @@
   },
   "chatterbox": {
    "python": ".venv-chatterbox/bin/python",
-   "referenz": "assets/stimme/moderator_referenz.wav",
+   "referenz": "assets/stimme/kanal_stimme_v2.wav",
    "exaggeration": 0.8,
    "cfg_weight": 0.3,
    "temperature": 0.85,

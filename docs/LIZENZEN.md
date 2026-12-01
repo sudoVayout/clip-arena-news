@@ -4,7 +4,8 @@
 |---|---|---|
 | Chatterbox Multilingual (Resemble AI), Paket `chatterbox-tts` + Modell `ResembleAI/chatterbox` | Hauptstimme (am natürlichsten), CPU, Python 3.11 | **MIT** – kommerziell erlaubt; jede Ausgabe trägt ein unhörbares Perth-Wasserzeichen (KI-Kennzeichnung) |
 | Qwen3-TTS (Alibaba Qwen) | Ersatzstimme 1 | Apache 2.0 – kommerziell erlaubt |
-| Kanal-Stimme `assets/stimme/` | feste Moderatorstimme | per Beschreibung synthetisch entworfen (keine echte Person), aus clip-arena-recap übernommen |
+| Kanal-Stimme `assets/stimme/kanal_stimme_v2.wav` | feste Moderatorstimme (seit 01.12.2026) | per Beschreibung synthetisch entworfen mit Qwen3-TTS VoiceDesign (Apache 2.0), keine echte Person; Beschreibung in `kanal_stimme_v2.json` |
+| `assets/stimme/moderator_referenz.wav` | alte Stimme (aus clip-arena-recap) | synthetisch, keine echte Person – nicht mehr in Gebrauch |
 | Piper TTS + Stimme `de_DE-thorsten-medium` | Ersatzstimme 2 | MIT/GPL-3.0 (lokal); Stimme CC0 |
 | faster-whisper + Whisper „small“ | Wort-Zeiten für Untertitel | MIT |
 | ffmpeg | Schnitt | LGPL/GPL |

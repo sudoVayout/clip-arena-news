@@ -51,7 +51,7 @@ def cmd_check(cfg):
     q = cfg["stimme"]["qwen"]["python"]
     line(os.path.exists(path(q)) or shutil.which("piper") is not None or _has_piper(),
          "Stimme (Qwen3-TTS oder Piper)", "bash tools/setup.sh")
-    line(os.path.exists(path("assets", "stimme", "moderator_referenz.wav")), "Kanal-Stimme assets/stimme")
+    line(os.path.exists(path(cfg["stimme"]["chatterbox"]["referenz"])), f"Kanal-Stimme {cfg['stimme']['chatterbox']['referenz']}")
     line(all(os.path.exists(path("assets", "moderator", f"{p}.png")) for p in cfg["schnitt"]["moderator"]["posen"]),
          "Moderator-Figur (5 Posen)")
     feeds = [f["name"] for f in cfg["_sources"]["feeds"] if f.get("erlaubt")]
