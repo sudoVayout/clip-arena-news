@@ -87,9 +87,14 @@ Danach in `config/sources.json` eintragen, mit `erlaubt: true` nur dann, wenn au
 
    Für die Zuschauerbindung braucht der Refresh-Token zusätzlich die Berechtigung `yt-analytics.readonly`. Ohne sie
    werden nur die Aufrufe gemessen.
-2. **YouTube-API-Schlüssel (kostenlos)** für die Kanalzahlen. Er wird nicht ins Repo geschrieben, sondern in der
-   Claude-Cloud-Umgebung „Clip Arena News“ als Netzwerk-Secret für `www.googleapis.com` (Header `X-Goog-Api-Key`)
-   gespeichert. Ohne Schlüssel läuft alles weiter, nur ohne Kanalzahlen.
+2. **YouTube-API-Schlüssel (kostenlos)** für die Kanalzahlen. Er kommt nie ins Repo, sondern in die
+   Claude-Cloud-Umgebung „Clip Arena News“ (Umgebungsmenü → Bearbeiten). Dafür gibt es zwei Wege:
+   - als Netzwerk-Secret für `www.googleapis.com` mit dem Header `X-Goog-Api-Key`, falls das Formular eigene Header anbietet,
+   - sonst als Umgebungsvariable `YT_API_KEY`.
+
+   Den Schlüssel bekommst du kostenlos in der Google Cloud Console: „YouTube Data API v3“ aktivieren, dann einen
+   API-Schlüssel anlegen und auf diese API beschränken. Kein Abrechnungskonto nötig. Ohne Schlüssel läuft alles weiter,
+   nur ohne Kanalzahlen.
 3. **Programme:** `bash tools/setup.sh` installiert alles Nötige (Python-Pakete, Stimme). ffmpeg muss vorhanden sein.
 
 Prüfen, ob alles bereit ist:
@@ -110,7 +115,7 @@ bin/clip-arena-news check
 | `bin/clip-arena-news upload-status` | YouTube-Status der hochgeladenen Videos |
 | `bin/clip-arena-news bericht` | Tagesbericht schreiben |
 
-Der automatische Lauf passiert zweimal täglich (10:37 und 19:13 Uhr) als geplante Claude-Aufgabe nach
+Der automatische Lauf passiert zweimal täglich (10:37 und 19:37 Uhr) als geplante Claude-Aufgabe nach
 `skills/news-run/SKILL.md`.
 
 ## Wo liegt was
