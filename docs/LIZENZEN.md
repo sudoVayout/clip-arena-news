@@ -2,9 +2,10 @@
 
 | Werkzeug | Zweck | Lizenz |
 |---|---|---|
-| Qwen3-TTS (Alibaba Qwen) | Kanal-Stimme | Apache 2.0 – kommerziell erlaubt |
+| Chatterbox Multilingual (Resemble AI), Paket `chatterbox-tts` + Modell `ResembleAI/chatterbox` | Hauptstimme (am natürlichsten), CPU, Python 3.11 | **MIT** – kommerziell erlaubt; jede Ausgabe trägt ein unhörbares Perth-Wasserzeichen (KI-Kennzeichnung) |
+| Qwen3-TTS (Alibaba Qwen) | Ersatzstimme 1 | Apache 2.0 – kommerziell erlaubt |
 | Kanal-Stimme `assets/stimme/` | feste Moderatorstimme | per Beschreibung synthetisch entworfen (keine echte Person), aus clip-arena-recap übernommen |
-| Piper TTS + Stimme `de_DE-thorsten-medium` | Fallback-Stimme | MIT/GPL-3.0 (lokal); Stimme CC0 |
+| Piper TTS + Stimme `de_DE-thorsten-medium` | Ersatzstimme 2 | MIT/GPL-3.0 (lokal); Stimme CC0 |
 | faster-whisper + Whisper „small“ | Wort-Zeiten für Untertitel | MIT |
 | ffmpeg | Schnitt | LGPL/GPL |
 | Pillow | eigene Grafiken | HPND |

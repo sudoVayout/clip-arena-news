@@ -1,0 +1,17 @@
+# Realistischere Kanal-Stimme: Chatterbox Multilingual (Resemble AI, MIT-Lizenz, Modellgewichte MIT), läuft auf der CPU.
+# Eigene Umgebung .venv-chatterbox mit Python 3.11 (Chatterbox unterstützt 3.13 noch nicht). Einrichtung: tools/setup.sh
+# torch/torchaudio 2.6.0 vorher aus dem CPU-Index installieren (siehe tools/setup.sh). gradio (Web-Oberfläche) wird nicht gebraucht.
+chatterbox-tts==0.1.7 --no-deps
+numpy>=1.24,<2.0
+librosa==0.11.0
+s3tokenizer
+transformers==5.2.0
+diffusers==0.29.0
+resemble-perth>=1.0.0
+conformer==0.3.2
+safetensors==0.5.3
+spacy-pkuseg
+pykakasi==2.3.0
+pyloudnorm
+omegaconf
+soundfile

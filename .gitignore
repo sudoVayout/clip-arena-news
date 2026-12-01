@@ -13,3 +13,4 @@ models/
 # Clip Arena News
 *.mp4
 data/*.tmp
+.venv-chatterbox

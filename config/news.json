@@ -125,6 +125,7 @@
   "length_scale": 0.92,
   "satzpause_s": 0.18,
   "engines": [
+   "chatterbox",
    "qwen3",
    "piper"
   ],
@@ -137,14 +138,42 @@
   },
   "tempo": {
    "qwen3": 1.04,
-   "piper": 1.0
+   "piper": 1.0,
+   "chatterbox": 1.0
   },
   "aussprache": {
    "_hinweis": "So werden Namen gesprochen (Untertitel behalten die richtige Schreibweise). Angaben des Eigentümers 29.11.2026.",
    "nooreax": "No-reax",
    "Papaplatte": "Papa Platte",
    "Trymacs": "Trai-mäx",
-   "Zarbex": "Zarbex"
+   "Zarbex": "Zarbex",
+   "Mein-MMO": "Mein M M O",
+   "DWDL.de": "D W D L",
+   "DWDL": "D W D L",
+   "Golem.de": "Golem",
+   "OMR": "O M R",
+   "ComputerBase": "Computer Base",
+   "heise online": "Heise online",
+   "BastiGHG": "Basti G H G",
+   "der8auer": "der Achtauer",
+   "HandOfBlood": "Hand of Blood",
+   "MIFCOM": "Miffkom",
+   "Rezo": "Rezo"
+  },
+  "chatterbox": {
+   "python": ".venv-chatterbox/bin/python",
+   "referenz": "assets/stimme/moderator_referenz.wav",
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45,
+   "temperature": 0.8,
+   "seed": 7,
+   "_lizenz": "Chatterbox Multilingual (Resemble AI) MIT; Referenz = synthetische Kanal-Stimme (keine echte Person); Ausgabe mit unhörbarem Perth-Wasserzeichen",
+   "_hinweis": "exaggeration = Ausdrucksstärke (0.25 ruhig … 0.8 sehr lebhaft); cfg_weight niedriger = lockereres Tempo"
+  },
+  "hoerpruefung": {
+   "aktiv": true,
+   "min_aehnlichkeit": 0.8,
+   "_hinweis": "Whisper schreibt jeden gesprochenen Abschnitt mit: jede Zahl muss stimmen, sonst neu sprechen bzw. Ersatzstimme bzw. verwerfen."
   }
  },
  "schnitt": {

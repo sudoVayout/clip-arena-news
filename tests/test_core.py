@@ -375,6 +375,66 @@ class TestOutput(unittest.TestCase):
         self.assertEqual(len(bad["probleme"]), 4)
 
 
+class TestVoice(unittest.TestCase):
+    def test_chatterbox_first_with_fallbacks(self):
+        self.assertEqual(CFG["stimme"]["engines"][0], "chatterbox")
+        self.assertIn("qwen3", CFG["stimme"]["engines"])
+        self.assertIn("piper", CFG["stimme"]["engines"])
+
+    def test_chunks_split_at_sentences(self):
+        from news.tts_chatterbox_worker import chunks
+        text = "Erster Satz ist da. " * 30
+        parts = chunks(text, 120)
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(p) <= 140 for p in parts))
+        self.assertEqual(" ".join(parts).split(), text.split())
+
+    def test_numbers_spoken_as_words(self):
+        from news.zahlwort import ausschreiben
+        self.assertEqual(ausschreiben("64 Teams"), "vierundsechzig Teams")
+        self.assertEqual(ausschreiben("50.000 Euro"), "fünfzigtausend Euro")
+        self.assertEqual(ausschreiben("2.099 €"), "zweitausendneunundneunzig Euro")
+        self.assertEqual(ausschreiben("1,5 Millionen"), "eins Komma fünf Millionen")
+        self.assertEqual(ausschreiben("RTX 5070 Ti"), "RTX fünfzig siebzig Ti")
+        self.assertEqual(ausschreiben("am 28. November"), "am achtundzwanzigsten November")
+        self.assertEqual(ausschreiben("1.000.000 Abos"), "eine Million Abos")
+
+    def test_hearing_check(self):
+        from news.hoerpruefung import compare
+        self.assertTrue(compare("Am Start sind 64 Teams.", "Am Start sind 104 Teams."))
+        self.assertEqual(compare("Am Start sind 64 Teams.", "Am Start sind vierundsechzig Teams."), [])
+        self.assertEqual(compare("Preisgeld: 50.000 Euro.", "Preisgeld 50.000 Euro."), [])
+        self.assertTrue(compare("Papaplatte startet ein eigenes Turnier.", "Heute regnet es leider den ganzen Tag."))
+
+    def test_retry_then_fallback(self):
+        from news import tts
+        calls = []
+        orig = tts._run_engine
+        try:
+            def fake(eng, cfg, items, log, off):
+                calls.append((eng, off, len(items)))
+                for _, o in items:
+                    open(o, "w").close()
+            tts._run_engine = fake
+            cfg = copy.deepcopy(CFG)
+            cfg["stimme"]["engines"] = ["chatterbox", "qwen3"]
+            with tempfile.TemporaryDirectory() as d:
+                items = [("A", os.path.join(d, "a.wav")), ("B", os.path.join(d, "b.wav"))]
+                with self.assertRaises(NewsError):  # immer falsch gehört -> beide Stimmen scheitern -> verwerfen
+                    tts.synth_batch(cfg, items, verify=lambda t, o: ["falsch"])
+        finally:
+            tts._run_engine = orig
+        self.assertEqual([c[0] for c in calls], ["chatterbox"] * 3 + ["qwen3"] * 3)
+        self.assertEqual(calls[1], ("chatterbox", 1000, 2))
+
+    def test_missing_env_falls_back(self):
+        from news import tts
+        cfg = copy.deepcopy(CFG)
+        cfg["stimme"]["chatterbox"]["python"] = "/nicht/vorhanden/python"
+        with self.assertRaises(NewsError):
+            tts._chatterbox(cfg, [("Hallo", "/tmp/x.wav")])
+
+
 class TestLearn(unittest.TestCase):
     def test_weights_need_data_and_are_bounded(self):
         with tempfile.TemporaryDirectory() as d:

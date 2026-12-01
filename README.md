@@ -25,7 +25,8 @@ kostenlosen Kontingente von YouTube und GitHub.
 5. **Grafiken.** Alles wird per Code gezeichnet: Preisbalken, Spec-Karten, hochzählende Zahlen, Vergleiche,
    Urteil-Stempel. Dahinter liegt eine unscharfe Themengrafik. Es gibt keine fremden Fotos und keine Logos.
    Layout, Farben und Aufbau wechseln bei jedem Video.
-6. **Ton und Schnitt.** Die bekannte Kanal-Stimme (synthetisch, keine echte Person) spricht. Der Moderator
+6. **Ton und Schnitt.** Die Kanal-Stimme spricht. Sie ist synthetisch und keiner echten Person nachgebildet. Erzeugt wird
+   sie mit Chatterbox (sehr natürlich, kostenlos, MIT-Lizenz), bei Problemen springen Qwen3-TTS oder Piper ein. Der Moderator
    „Arena-Bot“ erscheint beim Hook und beim Urteil, die Untertitel laufen groß, ein Wort nach dem anderen.
 7. **Prüfung und Upload.** Länge, Format, Ton, Quellen in der Beschreibung, KI-Hinweis und Vorlagen-Wechsel werden
    geprüft. Danach wird das Video **privat** hochgeladen, YouTube schaltet es 5 Minuten später öffentlich.
@@ -95,7 +96,9 @@ Danach in `config/sources.json` eintragen, mit `erlaubt: true` nur dann, wenn au
    Den Schlüssel bekommst du kostenlos in der Google Cloud Console: „YouTube Data API v3“ aktivieren, dann einen
    API-Schlüssel anlegen und auf diese API beschränken. Kein Abrechnungskonto nötig. Ohne Schlüssel läuft alles weiter,
    nur ohne Kanalzahlen.
-3. **Programme:** `bash tools/setup.sh` installiert alles Nötige (Python-Pakete, Stimme). ffmpeg muss vorhanden sein.
+3. **Programme:** `bash tools/setup.sh` installiert alles Nötige (Python-Pakete, Stimmen). Für Chatterbox wird Python 3.11
+   gebraucht, außerdem muss ffmpeg vorhanden sein. Wie lebhaft die Stimme klingt, stellst du in `config/news.json`
+   unter `stimme → chatterbox → exaggeration` ein (0.25 ruhig bis 0.8 sehr lebhaft).
 
 Prüfen, ob alles bereit ist:
 

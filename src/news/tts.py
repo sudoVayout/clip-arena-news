@@ -1,5 +1,9 @@
 """Sprecherstimme – lokal und kostenlos.
 
+0. Chatterbox Multilingual (MIT, Resemble AI): natürlichste Stimme; spricht mit der synthetischen Kanal-Referenz aus
+   assets/stimme/ (keine echte Person). Eigene Umgebung .venv-chatterbox (Python 3.11), Aufruf über
+   src/news/tts_chatterbox_worker.py.
+
 1. Qwen3-TTS (Apache 2.0): menschliche Kanal-Stimme. Einmal per Beschreibung entworfen (tools/stimme_entwerfen.py,
    keine echte Person), danach spricht jedes Video mit dieser Referenz (Modell 0.6B-Base, läuft auf der CPU in
    einer eigenen Umgebung .venv-tts, Aufruf über src/news/tts_qwen_worker.py).
@@ -16,6 +20,7 @@ import tempfile
 from .http import download
 from .util import path, NewsError
 from .media import probe
+from .zahlwort import ausschreiben
 
 VOICE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/{spk}/{q}/{name}"
 
@@ -40,9 +45,8 @@ def speakable(text, aussprache=None):
         if name.startswith("_"):
             continue
         text = re.sub(r"(?<![\w])" + re.escape(name) + r"(?![\w])", laut, text, flags=re.I)
-    t = text.replace("&", " und ").replace("%", " Prozent").replace("€", " Euro").replace("§", " Paragraf ")
-    t = re.sub(r"\s+", " ", t)
-    return t.strip()
+    t = text.replace("&", " und ").replace("§", " Paragraf ")
+    return ausschreiben(t)
 
 
 def piper_cmd():
@@ -75,7 +79,7 @@ def _tempo(src, factor):
         os.replace(tmp, src)
 
 
-def _qwen(cfg, items, log=None):
+def _qwen(cfg, items, log=None, seed_offset=0):
     q = cfg["stimme"]["qwen"]
     py = q["python"] if os.path.isabs(q["python"]) else path(q["python"])
     if not os.path.exists(py):
@@ -87,7 +91,7 @@ def _qwen(cfg, items, log=None):
     with open(meta, encoding="utf-8") as f:
         ref_text = json.load(f)["text"]
     job = {"modell": q["modell"], "ref_audio": ref, "ref_text": ref_text, "sprache": "German",
-           "seed": q.get("seed", 7), "batch": q.get("batch", 2), "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
+           "seed": q.get("seed", 7) + seed_offset, "batch": q.get("batch", 2), "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump(job, f, ensure_ascii=False)
         job_path = f.name
@@ -100,23 +104,67 @@ def _qwen(cfg, items, log=None):
         raise NewsError(f"Qwen3-TTS fehlgeschlagen: {(p.stderr or p.stdout).strip()[-400:]}")
 
 
-def synth_batch(cfg, items, tempo=1.0, log=None):
-    """items: [(text, out_wav)] -> (engine, [dauer_s]). Engines der Reihe nach (Qwen3, dann Piper)."""
+def _chatterbox(cfg, items, log=None, seed_offset=0):
+    """Chatterbox Multilingual (MIT) in der Umgebung .venv-chatterbox – klingt am natürlichsten."""
+    c = cfg["stimme"]["chatterbox"]
+    py = c["python"] if os.path.isabs(c["python"]) else path(c["python"])
+    if not os.path.exists(py):
+        raise NewsError("Chatterbox-Umgebung fehlt.", hint="bash tools/setup.sh (.venv-chatterbox einrichten)")
+    ref = path(c["referenz"])
+    if not os.path.exists(ref):
+        raise NewsError("Kanal-Stimme fehlt.", hint="assets/stimme/ prüfen")
+    job = {"ref_audio": ref, "sprache": "de", "exaggeration": c.get("exaggeration", 0.5), "cfg_weight": c.get("cfg_weight", 0.5),
+           "temperature": c.get("temperature", 0.8), "seed": c.get("seed", 7) + seed_offset,
+           "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump(job, f, ensure_ascii=False)
+        job_path = f.name
+    try:
+        p = subprocess.run([py, "-I", path("src", "news", "tts_chatterbox_worker.py"), job_path], capture_output=True,
+                           text=True, timeout=2400)
+    finally:
+        os.unlink(job_path)
+    if p.returncode != 0 or not all(os.path.exists(o) for _, o in items):
+        raise NewsError(f"Chatterbox fehlgeschlagen: {(p.stderr or p.stdout).strip()[-400:]}")
+
+
+def _run_engine(eng, cfg, items, log, seed_offset):
+    if eng == "chatterbox":
+        _chatterbox(cfg, items, log, seed_offset)
+    elif eng == "qwen3":
+        _qwen(cfg, items, log, seed_offset)
+    elif eng == "piper":
+        for t, o in items:
+            synth(cfg, t, o)
+    else:
+        raise NewsError(f"unbekannte Stimme {eng}")
+
+
+def synth_batch(cfg, items, tempo=1.0, log=None, verify=None, retries=2):
+    """items: [(text, out_wav)] -> (engine, [dauer_s]). Engines der Reihe nach (Chatterbox, Qwen3, Piper).
+
+    verify(text, wav) -> [probleme]: Hörprüfung je Abschnitt. Fehlerhafte Abschnitte werden mit neuem Zufallswert
+    neu gesprochen (max. `retries`); klappt das nicht, übernimmt die nächste Stimme ALLE Abschnitte (einheitlicher Klang)."""
     errors = []
     for eng in cfg["stimme"].get("engines", ["piper"]):
         try:
-            if eng == "qwen3":
-                _qwen(cfg, items, log)
-            elif eng == "piper":
-                for t, o in items:
-                    synth(cfg, t, o)
-            else:
-                continue
+            _run_engine(eng, cfg, items, log, 0)
+            bad = [(t, o) for t, o in items if verify and verify(t, o)]
+            for k in range(1, retries + 1 if eng != "piper" else 1):
+                if not bad:
+                    break
+                if log:
+                    log.info("Hörprüfung (%s): %d Abschnitt(e) neu sprechen, Versuch %d", eng, len(bad), k)
+                _run_engine(eng, cfg, bad, log, 1000 * k)
+                bad = [(t, o) for t, o in bad if verify(t, o)]
+            if bad:
+                probs = "; ".join(p for t, o in bad for p in verify(t, o))[:300]
+                raise NewsError(f"Hörprüfung nicht bestanden: {probs}")
             for _, o in items:
                 _tempo(o, tempo * float(cfg["stimme"].get("tempo", {}).get(eng, 1.0)))
             return eng, [probe(o)["duration"] for _, o in items]
         except (NewsError, subprocess.TimeoutExpired) as e:
             errors.append(f"{eng}: {e}")
             if log:
-                log.warning("Stimme %s nicht verfügbar: %s", eng, e)
-    raise NewsError("Keine Sprachausgabe verfügbar – " + " | ".join(errors))
+                log.warning("Stimme %s nicht nutzbar: %s", eng, e)
+    raise NewsError("Keine korrekte Sprachausgabe – " + " | ".join(errors))

@@ -28,5 +28,6 @@ Fingerabdruck) in `docs/CHANGELOG-RULES.md` – sonst startet kein Lauf.
 - CLI: `bin/clip-arena-news check | themen | run [--trocken] | status | upload-status | freigeben <id> | bericht | fingerabdruck`.
 - Geplanter Lauf: `skills/news-run/SKILL.md`.
 - Testdaten nur in `tests/`, klar als TESTDATEN markiert.
+- Stimme: Chatterbox Multilingual (MIT, `.venv-chatterbox`, Python 3.11) mit der synthetischen Kanal-Referenz; Ersatz Qwen3-TTS, dann Piper.
 - Aus `clip-arena-recap` übernommen (Kopie): Stimme, Moderator, Untertitel, ffmpeg-Render, Qualitätsprüfung, Upload-Workflow.
   `clip-arena-recap` und `opus-clip-arena` werden nur gelesen – dort nie etwas ändern, committen oder pushen.

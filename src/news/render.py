@@ -11,7 +11,7 @@ import os
 
 from PIL import Image, ImageDraw
 
-from . import graphics, subtitles, tts
+from . import graphics, hoerpruefung, subtitles, tts
 from .media import run, probe, need
 from .util import NewsError, path
 
@@ -77,7 +77,7 @@ def render(cfg, script, quellen, tpl, fmt, workdir, out_path, log=None, seed="x"
     segs = script["segmente"]
     # 1) Stimme
     items = [(s["text"], os.path.join(workdir, f"stimme_{i:02d}.wav")) for i, s in enumerate(segs)]
-    engine, durations = tts.synth_batch(cfg, items, log=log)
+    engine, durations = tts.synth_batch(cfg, items, log=log, verify=hoerpruefung.make_verifier(cfg, log))
     # 2) Grafiken
     gfx = os.path.join(workdir, "grafik.mp4")
     total, tl = graphics.render_video(script, durations, quellen, tpl, fmt, gfx, cfg, seed=seed)

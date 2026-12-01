@@ -46,6 +46,8 @@ def cmd_check(cfg):
         line(True, "faster-whisper (Untertitel-Timing)")
     except ImportError:
         print("⚠️  faster-whisper fehlt – Untertitel werden gleichmäßig verteilt (bash tools/setup.sh)")
+    cb = os.path.exists(path(cfg["stimme"]["chatterbox"]["python"]))
+    print(("✅ " if cb else "⚠️  ") + "Chatterbox (Hauptstimme)" + ("" if cb else " fehlt – Ersatzstimme Qwen3/Piper wird genutzt (bash tools/setup.sh)"))
     q = cfg["stimme"]["qwen"]["python"]
     line(os.path.exists(path(q)) or shutil.which("piper") is not None or _has_piper(),
          "Stimme (Qwen3-TTS oder Piper)", "bash tools/setup.sh")
