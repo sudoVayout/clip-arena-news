@@ -27,7 +27,7 @@ STRUKTUREN = {
     "frage_verschraenkt": "Hook als FRAGE → Fakt → Einordnung → Fakt → Urteil",
     "zahl_verschraenkt": "Hook mit STARKER ZAHL → Fakt → Einordnung → Fakt → Urteil",
 }
-TONLAGEN = ["sachlich-locker", "pointiert und trocken", "neugierig-staunend", "nüchtern mit Augenzwinkern"]
+TONLAGEN = ["energiegeladen und begeistert", "euphorisch-staunend", "hype mit Augenzwinkern", "mitreißend und pointiert"]
 
 
 def pick_variant(history, salt):
@@ -81,11 +81,14 @@ HARTE REGELN (Verstoß = Video wird verworfen):
 7. „Einordnung“ und „Urteil“ sind ausschließlich erkennbar eure Bewertung (z. B. „Für uns …“, „Unterm Strich …“) und
    enthalten KEINE neuen Tatsachen: keine Zahlen, keine Aussagen über Karriere, Pläne, Gefühle, Gründe, „erstes Mal“,
    „Rekord“, „Meilenstein“ oder Wirkung auf andere – außer es steht genau so in den Quellen. Im Zweifel nur bewerten.
-8. Keine Floskeln wie „in diesem Video“, „abonniert“, „hey Leute“. Keine Aufforderung zum Kaufen.
-9. Jede Grafik-Zahl muss aus den Quellen stammen. Grafik-Typen:
+8. Klinge wie ein begeisterter Gaming-YouTuber: kurze, knackige Sätze, Ausrufe („Krass!“, „Und jetzt kommt's:“) und
+   Fragen erlaubt, Energie in jedem Satz. Die Begeisterung gehört in Hook, Einordnung und Urteil – die FAKTEN selbst
+   bleiben exakt wie in den Quellen (nichts übertreiben, keine Superlative ohne Beleg).
+9. Keine Floskeln wie „in diesem Video“, „abonniert“, „hey Leute“. Keine Aufforderung zum Kaufen.
+10. Jede Grafik-Zahl muss aus den Quellen stammen. Grafik-Typen:
 {grafik}
-10. Titel ≤ 70 Zeichen, kein irreführender Clickbait; Beschreibung 1–2 Sätze.
-11. Nicht wie diese letzten Titel klingen:
+11. Titel ≤ 70 Zeichen, kein irreführender Clickbait; Beschreibung 1–2 Sätze.
+12. Nicht wie diese letzten Titel klingen:
 {rec}
 
 Antworte NUR mit JSON:

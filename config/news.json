@@ -139,7 +139,7 @@
   "tempo": {
    "qwen3": 1.04,
    "piper": 1.0,
-   "chatterbox": 1.0
+   "chatterbox": 1.06
   },
   "aussprache": {
    "_hinweis": "So werden Namen gesprochen (Untertitel behalten die richtige Schreibweise). Angaben des Eigentümers 29.11.2026.",
@@ -163,12 +163,12 @@
   "chatterbox": {
    "python": ".venv-chatterbox/bin/python",
    "referenz": "assets/stimme/moderator_referenz.wav",
-   "exaggeration": 0.55,
-   "cfg_weight": 0.45,
-   "temperature": 0.8,
+   "exaggeration": 0.8,
+   "cfg_weight": 0.3,
+   "temperature": 0.85,
    "seed": 7,
    "_lizenz": "Chatterbox Multilingual (Resemble AI) MIT; Referenz = synthetische Kanal-Stimme (keine echte Person); Ausgabe mit unhörbarem Perth-Wasserzeichen",
-   "_hinweis": "exaggeration = Ausdrucksstärke (0.25 ruhig … 0.8 sehr lebhaft); cfg_weight niedriger = lockereres Tempo"
+   "_hinweis": "Eigentümer 01.12.2026: lebhafter/euphorischer. exaggeration = Ausdrucksstärke (0.25 ruhig … 0.9 sehr aufgedreht); cfg_weight niedriger = lockereres, schnelleres Sprechen (bei hoher exaggeration 0.3 empfohlen)."
   },
   "hoerpruefung": {
    "aktiv": true,
