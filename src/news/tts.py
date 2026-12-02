@@ -38,6 +38,24 @@ def ensure_voice(model_name):
     return onnx
 
 
+_GEPRUEFT = {}
+
+
+def stimme_maennlich(cfg, ref):
+    """Sperre: Die Kanal-Stimme muss nachweislich männlich sein (Grundton ≤ stimme.max_grundton_hz, Standard 165 Hz).
+    Hintergrund: Ein Stimmentwurf „junger Mann“ kam am 01.12.2026 mit 254 Hz (weiblich) heraus."""
+    grenze = float(cfg["stimme"].get("max_grundton_hz", 165))
+    if ref not in _GEPRUEFT:
+        from .media import load_pcm16k
+        from .tonhoehe import grundton
+        _GEPRUEFT[ref] = grundton(load_pcm16k(ref))
+    hz = _GEPRUEFT[ref]
+    if hz is None or hz > grenze:
+        raise NewsError(f"Kanal-Stimme {os.path.basename(ref)} klingt nicht männlich (Grundton {hz and round(hz)} Hz > {grenze:.0f} Hz).",
+                    hint="Männliche Referenz in config (stimme.qwen/chatterbox.referenz) eintragen")
+    return hz
+
+
 def speakable(text, aussprache=None):
     """Text für die Aussprache glätten (Untertitel behalten den Originaltext).
     aussprache: {"nooreax": "Nur-ex"} – Creator-Namen so schreiben, wie sie gesprochen werden."""
@@ -88,10 +106,11 @@ def _qwen(cfg, items, log=None, seed_offset=0):
     meta = os.path.splitext(ref)[0] + ".json"
     if not os.path.exists(ref) or not os.path.exists(meta):
         raise NewsError("Kanal-Stimme fehlt.", hint="tools/stimme_entwerfen.py ausführen")
+    stimme_maennlich(cfg, ref)
     with open(meta, encoding="utf-8") as f:
         ref_text = json.load(f)["text"]
     job = {"modell": q["modell"], "ref_audio": ref, "ref_text": ref_text, "sprache": "German",
-           "seed": q.get("seed", 7) + seed_offset, "batch": q.get("batch", 2), "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
+           "seed": q.get("seed", 7) + seed_offset, "batch": q.get("batch", 2), "sampling": q.get("sampling", {}), "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump(job, f, ensure_ascii=False)
         job_path = f.name
@@ -113,6 +132,7 @@ def _chatterbox(cfg, items, log=None, seed_offset=0):
     ref = path(c["referenz"])
     if not os.path.exists(ref):
         raise NewsError("Kanal-Stimme fehlt.", hint="assets/stimme/ prüfen")
+    stimme_maennlich(cfg, ref)
     job = {"ref_audio": ref, "sprache": "de", "exaggeration": c.get("exaggeration", 0.5), "cfg_weight": c.get("cfg_weight", 0.5),
            "temperature": c.get("temperature", 0.8), "seed": c.get("seed", 7) + seed_offset,
            "items": [{"text": speakable(t, cfg["stimme"].get("aussprache")), "out": o} for t, o in items]}
@@ -128,6 +148,16 @@ def _chatterbox(cfg, items, log=None, seed_offset=0):
         raise NewsError(f"Chatterbox fehlgeschlagen: {(p.stderr or p.stdout).strip()[-400:]}")
 
 
+def _trim(src):
+    """Stille am Anfang und Ende einer Aufnahme entfernen (gleichmäßige Pausen im Schnitt)."""
+    tmp = src + ".trim.wav"
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                        "silenceremove=start_periods=1:start_threshold=-45dB,areverse", tmp], capture_output=True, text=True)
+    if p.returncode == 0 and os.path.getsize(tmp) > 1000:
+        os.replace(tmp, src)
+
+
 def _run_engine(eng, cfg, items, log, seed_offset):
     if eng == "chatterbox":
         _chatterbox(cfg, items, log, seed_offset)
@@ -141,7 +171,7 @@ def _run_engine(eng, cfg, items, log, seed_offset):
 
 
 def synth_batch(cfg, items, tempo=1.0, log=None, verify=None, retries=2):
-    """items: [(text, out_wav)] -> (engine, [dauer_s]). Engines der Reihe nach (Chatterbox, Qwen3, Piper).
+    """items: [(text, out_wav)] -> (engine, [dauer_s]). Engines der Reihe nach (laut stimme.engines: Qwen3, Chatterbox, Piper).
 
     verify(text, wav) -> [probleme]: Hörprüfung je Abschnitt. Fehlerhafte Abschnitte werden mit neuem Zufallswert
     neu gesprochen (max. `retries`); klappt das nicht, übernimmt die nächste Stimme ALLE Abschnitte (einheitlicher Klang)."""
@@ -161,6 +191,8 @@ def synth_batch(cfg, items, tempo=1.0, log=None, verify=None, retries=2):
                 probs = "; ".join(p for t, o in bad for p in verify(t, o))[:300]
                 raise NewsError(f"Hörprüfung nicht bestanden: {probs}")
             for _, o in items:
+                if eng == "qwen3" and cfg["stimme"]["qwen"].get("stille_trimmen"):
+                    _trim(o)
                 _tempo(o, tempo * float(cfg["stimme"].get("tempo", {}).get(eng, 1.0)))
             return eng, [probe(o)["duration"] for _, o in items]
         except (NewsError, subprocess.TimeoutExpired) as e:

@@ -28,6 +28,6 @@ Fingerabdruck) in `docs/CHANGELOG-RULES.md` – sonst startet kein Lauf.
 - CLI: `bin/clip-arena-news check | themen | run [--trocken] | status | upload-status | freigeben <id> | bericht | fingerabdruck`.
 - Geplanter Lauf: `skills/news-run/SKILL.md`.
 - Testdaten nur in `tests/`, klar als TESTDATEN markiert.
-- Stimme: Chatterbox Multilingual (MIT, `.venv-chatterbox`, Python 3.11) mit der synthetischen Kanal-Referenz; Ersatz Qwen3-TTS, dann Piper.
+- Stimme: Qwen3-TTS „Mix 1“ mit der männlichen Kanal-Referenz `assets/stimme/moderator_referenz.wav` (gleich wie Recap); Ersatz Chatterbox (`.venv-chatterbox`, Python 3.11), dann Piper. Vorlagen über 165 Hz Grundton werden gesperrt.
 - Aus `clip-arena-recap` übernommen (Kopie): Stimme, Moderator, Untertitel, ffmpeg-Render, Qualitätsprüfung, Upload-Workflow.
   `clip-arena-recap` und `opus-clip-arena` werden nur gelesen – dort nie etwas ändern, committen oder pushen.

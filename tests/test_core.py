@@ -376,10 +376,40 @@ class TestOutput(unittest.TestCase):
 
 
 class TestVoice(unittest.TestCase):
-    def test_chatterbox_first_with_fallbacks(self):
-        self.assertEqual(CFG["stimme"]["engines"][0], "chatterbox")
-        self.assertIn("qwen3", CFG["stimme"]["engines"])
-        self.assertIn("piper", CFG["stimme"]["engines"])
+    def test_qwen_mix1_first_with_fallbacks(self):
+        self.assertEqual(CFG["stimme"]["engines"], ["qwen3", "chatterbox", "piper"])
+        q = CFG["stimme"]["qwen"]
+        self.assertEqual(q["referenz"], "assets/stimme/moderator_referenz.wav")
+        self.assertEqual(CFG["stimme"]["chatterbox"]["referenz"], q["referenz"])
+        self.assertTrue(q["stille_trimmen"])
+        self.assertAlmostEqual(q["sampling"]["temperature"], 0.8)
+        self.assertAlmostEqual(CFG["stimme"]["tempo"]["qwen3"], 1.06)
+
+    def test_pitch_estimate(self):
+        import numpy as np
+        from news.tonhoehe import grundton
+        t = np.arange(32000) / 16000
+        for f in (110, 220):
+            hz = grundton(np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 2 * f * t))
+            self.assertLess(abs(hz - f) / f, 0.06)
+
+    def test_channel_voice_is_male(self):
+        from news import tts
+        hz = tts.stimme_maennlich(CFG, os.path.join(os.path.dirname(__file__), "..", CFG["stimme"]["qwen"]["referenz"]))
+        self.assertLess(hz, 165)
+
+    def test_female_reference_blocked(self):
+        import numpy as np
+        import wave
+        from news import tts
+        t = np.arange(32000) / 16000
+        y = (0.5 * (np.sin(2 * np.pi * 250 * t) + 0.4 * np.sin(2 * np.pi * 500 * t)) * 32767 / 1.4).astype(np.int16)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "hoch.wav")
+            with wave.open(p, "wb") as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(y.tobytes())
+            with self.assertRaises(NewsError):
+                tts.stimme_maennlich(CFG, p)
 
     def test_chunks_split_at_sentences(self):
         from news.tts_chatterbox_worker import chunks

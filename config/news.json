@@ -125,19 +125,28 @@
   "length_scale": 0.92,
   "satzpause_s": 0.18,
   "engines": [
-   "chatterbox",
    "qwen3",
+   "chatterbox",
    "piper"
   ],
   "qwen": {
    "python": ".venv-tts/bin/python",
    "modell": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
-   "referenz": "assets/stimme/kanal_stimme_v2.wav",
+   "referenz": "assets/stimme/moderator_referenz.wav",
    "seed": 11,
-   "_lizenz": "Qwen3-TTS Apache 2.0; Referenz kanal_stimme_v2 synthetisch per Beschreibung entworfen (keine echte Person)"
+   "_lizenz": "Qwen3-TTS Apache 2.0; Referenz moderator_referenz synthetisch per Beschreibung entworfen (keine echte Person), männlich ≈ 150 Hz",
+   "sampling": {
+    "temperature": 0.8,
+    "top_p": 0.92,
+    "top_k": 45,
+    "repetition_penalty": 1.08,
+    "subtalker_temperature": 0.85
+   },
+   "stille_trimmen": true,
+   "_mix1_hinweis": "Eigentümer 02.12.2026: Stimmvergleich „Mix 1“ für beide Kanäle (Abschnitt für Abschnitt, Zahlen ausgeschrieben, ruhigeres Sampling, Stille getrimmt, Tempo 1,06)."
   },
   "tempo": {
-   "qwen3": 1.04,
+   "qwen3": 1.06,
    "piper": 1.0,
    "chatterbox": 1.06
   },
@@ -162,7 +171,7 @@
   },
   "chatterbox": {
    "python": ".venv-chatterbox/bin/python",
-   "referenz": "assets/stimme/kanal_stimme_v2.wav",
+   "referenz": "assets/stimme/moderator_referenz.wav",
    "exaggeration": 0.8,
    "cfg_weight": 0.3,
    "temperature": 0.85,
@@ -174,7 +183,9 @@
    "aktiv": true,
    "min_aehnlichkeit": 0.8,
    "_hinweis": "Whisper schreibt jeden gesprochenen Abschnitt mit: jede Zahl muss stimmen, sonst neu sprechen bzw. Ersatzstimme bzw. verwerfen."
-  }
+  },
+  "max_grundton_hz": 165,
+  "_grundton_hinweis": "Sperre: Kanal-Stimme muss männlich sein (Grundton ≤ 165 Hz). Eigentümer 02.12.2026."
  },
  "schnitt": {
   "aufloesung": [
@@ -227,7 +238,7 @@
     "urteil"
    ]
   },
-  "segment_pause_s": 0.12
+  "segment_pause_s": 0.32
  },
  "veroeffentlichung": {
   "modus": "automatisch",

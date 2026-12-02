@@ -27,7 +27,8 @@ def main(job_path):
         n = len(part)
         with torch.inference_mode():
             wavs, sr = m.generate_voice_clone(text=[it["text"] for it in part], language=[job.get("sprache", "German")] * n,
-                                              ref_audio=[job["ref_audio"]] * n, ref_text=[job["ref_text"]] * n)
+                                              ref_audio=[job["ref_audio"]] * n, ref_text=[job["ref_text"]] * n,
+                                              **job.get("sampling", {}))
         for it, w in zip(part, wavs):
             sf.write(it["out"], w, sr)
         del wavs
