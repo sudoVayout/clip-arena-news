@@ -29,7 +29,7 @@ Die Sitzung endet, sobald du deinen Zug beendest – Hintergrundprozesse werden 
      - `EXIT 3` = Qualitätsprüfung nicht bestanden → kein Upload für diesen Short.
      - anderer Wert = Fehler.
 4. **Zustand sichern** (erst nach `EXIT`):
-   - `git add data/state.json data/quellen-log.csv data/berichte data/kanaele.json 2>/dev/null; git commit -q -m "News-Lauf <Datum Uhrzeit>"`
+   - `git add data/ && git commit -q -m "News-Lauf <Datum Uhrzeit>"` (nimmt alle vorhandenen Zustandsdateien mit; fehlende Dateien wie `data/quellen-log.csv` vor dem ersten Short sind normal)
      (bei `EXIT` ≠ 0 und ≠ 3 zusätzlich: `mkdir -p data/fehler && cp output/logs/produktion.log data/fehler/<YYYY-MM-DD_HHMM>.log && git add data/fehler`)
    - Push: `git push origin main` – bei Konflikt `git pull -q --rebase origin main` und erneut pushen (max. 3 Versuche).
    - Wird der Push abgelehnt: genaue Fehlermeldung in die Statuszeile („PUSH AUF MAIN ABGELEHNT: …“). Nicht auf andere Zweige ausweichen.
