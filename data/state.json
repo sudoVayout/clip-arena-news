@@ -1,0 +1,21 @@
+{
+ "api_kontingent": {
+  "einheiten": 1,
+  "tag": "2026-12-05"
+ },
+ "kanaele": {},
+ "runs": [
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – keine neuen Themen.",
+   "shorts": [],
+   "start": "2026-12-05T16:55:44Z",
+   "trocken": false,
+   "verworfen": []
+  }
+ ],
+ "schema": 1,
+ "shorts": {},
+ "themen": {},
+ "vorlagen": []
+}
