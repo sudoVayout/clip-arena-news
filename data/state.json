@@ -1,11 +1,12 @@
 {
  "api_kontingent": {
-  "einheiten": 1,
+  "einheiten": 2,
   "tag": "2026-12-07"
  },
  "issues": {
   "2026-12-05": "https://github.com/sudoVayout/clip-arena-news/issues/1",
-  "2026-12-06": "https://github.com/sudoVayout/clip-arena-news/issues/2"
+  "2026-12-06": "https://github.com/sudoVayout/clip-arena-news/issues/2",
+  "2026-12-07": "https://github.com/sudoVayout/clip-arena-news/issues/3"
  },
  "kanaele": {},
  "runs": [
@@ -48,10 +49,90 @@
    "start": "2026-12-07T09:37:54Z",
    "trocken": false,
    "verworfen": []
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – kein Thema hat Quellen- und Faktencheck bestanden.",
+   "shorts": [],
+   "start": "2026-12-07T18:40:12Z",
+   "trocken": false,
+   "verworfen": [
+    "Kräftiger Quoten-Nachschlag für Silbereisen, Krömer und Knossi: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+    "Friendly Fire 2026: 1,7 Millionen Euro für den guten Zweck und viel Gemecker: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2"
+   ]
   }
  ],
  "schema": 1,
  "shorts": {},
- "themen": {},
+ "themen": {
+  "t_e25cc4d40e": {
+   "am": "2026-12-07T18:40:20Z",
+   "creator": "Gronkh",
+   "format": "creator_news",
+   "grund": "nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+   "key": "creator_news|gronkh|2026-euro-fire-friendly-millionen",
+   "status": "verworfen",
+   "stichwoerter": [
+    "friendly",
+    "fire",
+    "2026",
+    "millionen",
+    "euro",
+    "guten",
+    "zweck",
+    "viel",
+    "gemecker",
+    "wochenende",
+    "lief",
+    "alljährliche",
+    "twitch",
+    "event",
+    "gronkh",
+    "pietsmiet",
+    "sozialen",
+    "netzwerken",
+    "gemeckert",
+    "sollte"
+   ],
+   "titel": "Friendly Fire 2026: 1,7 Millionen Euro für den guten Zweck und viel Gemecker",
+   "urls": [
+    "https://mein-mmo.de/friendly-fire-12-recap/"
+   ]
+  },
+  "t_e55f02f3ee": {
+   "am": "2026-12-07T18:40:20Z",
+   "creator": "Knossi",
+   "format": "creator_news",
+   "grund": "nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+   "key": "creator_news|knossi|kräftiger-krömer-nachschlag-quoten-silbereisen",
+   "status": "verworfen",
+   "stichwoerter": [
+    "kräftiger",
+    "quoten",
+    "nachschlag",
+    "silbereisen",
+    "krömer",
+    "knossi",
+    "endgültigen",
+    "gewichtung",
+    "steigerte",
+    "adventsfest",
+    "100",
+    "000",
+    "lichter",
+    "höchste",
+    "reichweite",
+    "show",
+    "seit",
+    "ende",
+    "2024",
+    "massiv"
+   ],
+   "titel": "Kräftiger Quoten-Nachschlag für Silbereisen, Krömer und Knossi",
+   "urls": [
+    "https://www.dwdl.de/zahlenzentrale/108865/kraeftiger_quotennachschlag_fuer_silbereisen_kroemer_und_knossi/"
+   ]
+  }
+ },
  "vorlagen": []
 }
