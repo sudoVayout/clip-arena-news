@@ -1,7 +1,7 @@
 {
  "api_kontingent": {
-  "einheiten": 2,
-  "tag": "2026-12-07"
+  "einheiten": 1,
+  "tag": "2026-12-08"
  },
  "issues": {
   "2026-12-05": "https://github.com/sudoVayout/clip-arena-news/issues/1",
@@ -60,6 +60,14 @@
     "Kräftiger Quoten-Nachschlag für Silbereisen, Krömer und Knossi: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
     "Friendly Fire 2026: 1,7 Millionen Euro für den guten Zweck und viel Gemecker: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2"
    ]
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – keine neuen Themen.",
+   "shorts": [],
+   "start": "2026-12-08T09:37:45Z",
+   "trocken": false,
+   "verworfen": []
   }
  ],
  "schema": 1,
