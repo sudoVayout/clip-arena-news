@@ -1,12 +1,13 @@
 {
  "api_kontingent": {
-  "einheiten": 1,
+  "einheiten": 2,
   "tag": "2026-12-08"
  },
  "issues": {
   "2026-12-05": "https://github.com/sudoVayout/clip-arena-news/issues/1",
   "2026-12-06": "https://github.com/sudoVayout/clip-arena-news/issues/2",
-  "2026-12-07": "https://github.com/sudoVayout/clip-arena-news/issues/3"
+  "2026-12-07": "https://github.com/sudoVayout/clip-arena-news/issues/3",
+  "2026-12-08": "https://github.com/sudoVayout/clip-arena-news/issues/4"
  },
  "kanaele": {},
  "runs": [
@@ -66,6 +67,14 @@
    "ergebnis": "Nichts zu tun – keine neuen Themen.",
    "shorts": [],
    "start": "2026-12-08T09:37:45Z",
+   "trocken": false,
+   "verworfen": []
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – keine neuen Themen.",
+   "shorts": [],
+   "start": "2026-12-08T18:38:58Z",
    "trocken": false,
    "verworfen": []
   }
