@@ -1,6 +1,6 @@
 {
  "api_kontingent": {
-  "einheiten": 1,
+  "einheiten": 2,
   "tag": "2026-12-15"
  },
  "issues": {
@@ -13,7 +13,8 @@
   "2026-12-11": "https://github.com/sudoVayout/clip-arena-news/issues/7",
   "2026-12-12": "https://github.com/sudoVayout/clip-arena-news/issues/8",
   "2026-12-13": "https://github.com/sudoVayout/clip-arena-news/issues/9",
-  "2026-12-14": "https://github.com/sudoVayout/clip-arena-news/issues/10"
+  "2026-12-14": "https://github.com/sudoVayout/clip-arena-news/issues/10",
+  "2026-12-15": "https://github.com/sudoVayout/clip-arena-news/issues/11"
  },
  "kanaele": {},
  "runs": [
@@ -187,11 +188,125 @@
    "start": "2026-12-15T09:37:37Z",
    "trocken": false,
    "verworfen": []
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – kein Thema hat Quellen- und Faktencheck bestanden.",
+   "shorts": [],
+   "start": "2026-12-15T18:38:02Z",
+   "trocken": false,
+   "verworfen": [
+    "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+    "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+    "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2"
+   ]
   }
  ],
  "schema": 1,
  "shorts": {},
  "themen": {
+  "t_20206903b0": {
+   "am": "2026-12-15T18:38:08Z",
+   "creator": "Trymacs",
+   "format": "creator_news",
+   "grund": "nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+   "key": "creator_news|trymacs|avengers-deutschland-schließen-twitch-villa",
+   "status": "verworfen",
+   "stichwoerter": [
+    "twitch",
+    "avengers",
+    "deutschland",
+    "schließen",
+    "villa",
+    "tagelang",
+    "saurier",
+    "jagen",
+    "deutsche",
+    "größen",
+    "papaplatte",
+    "trymacs",
+    "handofblood",
+    "eliasn97",
+    "zarbex",
+    "treffen",
+    "leiden",
+    "beitrag",
+    "erschien",
+    "zuerst"
+   ],
+   "titel": "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen",
+   "urls": [
+    "https://mein-mmo.de/ark-villa-papaplatte-trymacs-eliasn97-twitch/"
+   ]
+  },
+  "t_233d727113": {
+   "am": "2026-12-15T18:38:08Z",
+   "creator": "Papaplatte",
+   "format": "creator_news",
+   "grund": "nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+   "key": "creator_news|papaplatte|avengers-deutschland-schließen-twitch-villa",
+   "status": "verworfen",
+   "stichwoerter": [
+    "twitch",
+    "avengers",
+    "deutschland",
+    "schließen",
+    "villa",
+    "tagelang",
+    "saurier",
+    "jagen",
+    "deutsche",
+    "größen",
+    "papaplatte",
+    "trymacs",
+    "handofblood",
+    "eliasn97",
+    "zarbex",
+    "treffen",
+    "leiden",
+    "beitrag",
+    "erschien",
+    "zuerst"
+   ],
+   "titel": "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen",
+   "urls": [
+    "https://mein-mmo.de/ark-villa-papaplatte-trymacs-eliasn97-twitch/"
+   ]
+  },
+  "t_3102a863dc": {
+   "am": "2026-12-15T18:38:08Z",
+   "creator": "HandOfBlood",
+   "format": "creator_news",
+   "grund": "nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
+   "key": "creator_news|handofblood|avengers-deutschland-schließen-twitch-villa",
+   "status": "verworfen",
+   "stichwoerter": [
+    "twitch",
+    "avengers",
+    "deutschland",
+    "schließen",
+    "villa",
+    "tagelang",
+    "saurier",
+    "jagen",
+    "deutsche",
+    "größen",
+    "papaplatte",
+    "trymacs",
+    "handofblood",
+    "eliasn97",
+    "zarbex",
+    "treffen",
+    "leiden",
+    "beitrag",
+    "erschien",
+    "zuerst"
+   ],
+   "titel": "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen",
+   "urls": [
+    "https://mein-mmo.de/ark-villa-papaplatte-trymacs-eliasn97-twitch/"
+   ]
+  },
   "t_e25cc4d40e": {
    "am": "2026-12-07T18:40:20Z",
    "creator": "Gronkh",
