@@ -1,7 +1,7 @@
 {
  "api_kontingent": {
-  "einheiten": 2,
-  "tag": "2026-12-14"
+  "einheiten": 1,
+  "tag": "2026-12-15"
  },
  "issues": {
   "2026-12-05": "https://github.com/sudoVayout/clip-arena-news/issues/1",
@@ -177,6 +177,14 @@
    "ergebnis": "Nichts zu tun – keine neuen Themen.",
    "shorts": [],
    "start": "2026-12-14T18:38:05Z",
+   "trocken": false,
+   "verworfen": []
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – keine neuen Themen.",
+   "shorts": [],
+   "start": "2026-12-15T09:37:37Z",
    "trocken": false,
    "verworfen": []
   }
