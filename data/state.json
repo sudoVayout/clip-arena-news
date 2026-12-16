@@ -1,7 +1,7 @@
 {
  "api_kontingent": {
-  "einheiten": 2,
-  "tag": "2026-12-15"
+  "einheiten": 1,
+  "tag": "2026-12-16"
  },
  "issues": {
   "2026-12-05": "https://github.com/sudoVayout/clip-arena-news/issues/1",
@@ -200,6 +200,14 @@
     "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2",
     "Die „Twitch Avengers“ aus Deutschland schließen sich in Villa ein, um tagelang Saurier zu jagen: nur 1 unabhängige Quelle(n) – News brauchen mindestens 2"
    ]
+  },
+  {
+   "abgelaufene_entwuerfe": 0,
+   "ergebnis": "Nichts zu tun – keine neuen Themen.",
+   "shorts": [],
+   "start": "2026-12-16T09:38:56Z",
+   "trocken": false,
+   "verworfen": []
   }
  ],
  "schema": 1,
