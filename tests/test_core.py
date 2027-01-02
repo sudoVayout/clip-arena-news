@@ -53,9 +53,10 @@ def good_script():
             {"rolle": "einordnung", "text": "Für uns ist das ein klares Zeichen: Creator-Events werden größer und professioneller, "
                                             "und die Community bekommt damit ein neues Format zum Mitfiebern über das ganze lange Wochenende.",
              "quellen": [], "grafik": {"typ": "titel", "text": "Events werden größer"}},
-            {"rolle": "urteil", "text": "Unterm Strich ein starkes Signal für die ganze Szene, wir sind gespannt auf Samstag und schauen definitiv rein.",
+            {"rolle": "urteil", "text": "Unterm Strich ein starkes Signal für die ganze Szene, wir schauen am Samstag definitiv rein und fragen uns trotzdem:",
              "quellen": [], "grafik": {"typ": "urteil", "text": "Starkes Signal", "wertung": "top"}},
         ],
+        "loop_satz": "Wir schauen am Samstag definitiv rein und fragen uns trotzdem: 50.000 Euro für ein Streamer-Turnier?",
         "beschreibung": "Papaplatte startet ein Turnier mit 64 Teams.", "hashtags": ["#Papaplatte", "#Turnier"],
         "betonung": [{"wort": "64", "farbe": "lila"}],
     }
@@ -244,6 +245,20 @@ class TestScriptAndFactcheck(unittest.TestCase):
         self.assertIn("Hook", probs)
         self.assertIn("Quellenangabe", probs)
         self.assertIn("Verbotene Inhalte", probs)
+
+    def test_dopamin_loop(self):
+        t, q, _ = topic_and_sources()
+        self.assertIn("SPANNUNGSBOGEN", script.build_prompt(t, q, CFG, "frage_klassisch", "pointiert", []))
+        s = good_script()
+        s["segmente"][-1]["text"] = s["segmente"][-1]["text"].rstrip(":") + "."
+        del s["loop_satz"]
+        probs = " | ".join(script.validate(s, q, CFG, [], ["Papaplatte"]))
+        self.assertIn("offen enden", probs)
+        self.assertIn("loop_satz", probs)
+        aus = copy.deepcopy(CFG)
+        aus["skript"]["dopamin_loop"] = False
+        self.assertEqual(script.validate(s, q, aus, [], ["Papaplatte"]), [])
+        self.assertNotIn("loop_satz", script.build_prompt(t, q, aus, "frage_klassisch", "pointiert", []))
 
     def test_variant_rotates(self):
         s1, t1 = script.pick_variant([], "abc")

@@ -27,6 +27,20 @@ STRUKTUREN = {
     "frage_verschraenkt": "Hook als FRAGE → Fakt → Einordnung → Fakt → Urteil",
     "zahl_verschraenkt": "Hook mit STARKER ZAHL → Fakt → Einordnung → Fakt → Urteil",
 }
+# Dopamin-Loop: offene Frage → Belohnung je Fakt → Auflösung erst im Urteil → nahtlos zurück zum Hook
+DOPAMIN_LOOP = """
+
+SPANNUNGSBOGEN UND LOOP (Pflicht, die harten Regeln gehen immer vor):
+- Der Hook öffnet eine Frage, die erst das Urteil beantwortet. Verrate die Antwort nicht vorher.
+- Jeder Fakt ist eine kleine Belohnung und lässt den nächsten noch offen. Der stärkste belegte Fakt kommt zuletzt.
+- Mach nur auf Dinge neugierig, die das Skript danach wirklich belegt liefert. Übergänge jedes Mal anders formulieren,
+  keine Haltefloskeln („bleib dran“, „warte bis zum Ende“).
+- Der Short läuft in Dauerschleife: Das Urteil gibt zuerst eure klare Bewertung ab, sein LETZTER Satz endet offen
+  (Doppelpunkt, Gedankenstrich oder ohne Satzzeichen, NICHT mit Punkt) und geht direkt in den Hook über.
+  Beispiel: Urteil endet „… und trotzdem bleibt für uns die Frage:“ → Hook „Lohnt sich dieser PC wirklich?“.
+- Gib zusätzlich "loop_satz" an: letzter Urteil-Satz + vollständiger Hook (wird nicht gesprochen)."""
+HALTEFLOSKELN = ("bleib dran", "bleibt dran", "warte bis zum ende", "wartet bis zum ende", "schau bis zum ende",
+                 "schaut bis zum ende")
 TONLAGEN = ["energiegeladen und begeistert", "euphorisch-staunend", "hype mit Augenzwinkern", "mitreißend und pointiert"]
 
 
@@ -56,6 +70,8 @@ def build_prompt(topic, quellen, cfg, struktur, tonlage, recent, feedback=None):
     fb = ""
     if feedback:
         fb = "\n\nDEIN LETZTER ENTWURF WURDE ABGELEHNT. Behebe genau diese Punkte:\n" + "\n".join(f"- {p}" for p in feedback)
+    loop = DOPAMIN_LOOP if cfg["skript"].get("dopamin_loop", True) else ""
+    loop_feld = '"loop_satz":"…",' if loop else ""
     grafik = "\n".join(f"  - {v}" for v in GRAFIK_TYPEN.values())
     return f"""Du schreibst das Sprecher-Skript für einen deutschen YouTube-Short (30–60 s, 9:16) des Kanals „Clip Arena News“.
 Sprecher ist die synthetische Kanal-Stimme mit der Moderator-Figur „Arena-Bot“ – NIE ein echter Creator.
@@ -89,11 +105,11 @@ HARTE REGELN (Verstoß = Video wird verworfen):
 {grafik}
 11. Titel ≤ 70 Zeichen, kein irreführender Clickbait; Beschreibung 1–2 Sätze.
 12. Nicht wie diese letzten Titel klingen:
-{rec}
+{rec}{loop}
 
 Antworte NUR mit JSON:
 {{"titel":"…","segmente":[{{"rolle":"hook|fakt|einordnung|urteil","text":"…","quellen":["Q1"],"grafik":{{…}}}}],
-"beschreibung":"…","hashtags":["#…"],"betonung":[{{"wort":"…","farbe":"lila|rot|gruen|blau"}}]}}{fb}"""
+{loop_feld}"beschreibung":"…","hashtags":["#…"],"betonung":[{{"wort":"…","farbe":"lila|rot|gruen|blau"}}]}}{fb}"""
 
 
 def words(t):
@@ -162,6 +178,14 @@ def validate(script, quellen, cfg, recent, creator_names):
     if not lo <= n <= hi:
         p.append(f"{n} Wörter – erlaubt {lo}–{hi}")
     low = full.lower()
+    if cfg["skript"].get("dopamin_loop", True):
+        if str(segs[-1].get("text", "")).rstrip().endswith((".", "!", "?")):
+            p.append("Loop: das Urteil muss offen enden (Doppelpunkt, Gedankenstrich oder ohne Satzzeichen) "
+                     "und direkt in den Hook übergehen")
+        anfang = " ".join(re.findall(r"\w+", str(segs[0].get("text", "")).lower())[:3])
+        if not anfang or anfang not in " ".join(re.findall(r"\w+", str(script.get("loop_satz", "")).lower())):
+            p.append("Loop: 'loop_satz' fehlt oder enthält den Anfang des Hooks nicht")
+        p += [f"Haltefloskel „{f}“" for f in HALTEFLOSKELN if f in low]
     for f in cfg["skript"]["verbotene_floskeln"]:
         if f in low:
             p.append(f"Floskel „{f}“")
