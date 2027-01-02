@@ -89,7 +89,9 @@
   "claude_modell": null,
   "ollama_modell": "qwen2.5:7b-instruct",
   "ollama_url": "http://127.0.0.1:11434",
-  "max_versuche": 2,
+  "max_versuche": 3,
+  "dopamin_loop": true,
+  "_dopamin_loop_hinweis": "Offene Frage → Belohnung je Fakt → Auflösung im Urteil → Ende geht nahtlos in den Hook über (Eigentümer 02.01.2027). false = aus.",
   "verbotene_floskeln": [
    "in diesem video",
    "heute schauen wir",

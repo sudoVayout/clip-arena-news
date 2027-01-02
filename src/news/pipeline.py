@@ -69,7 +69,7 @@ def build_video(sid, topic, skr, quellen, cfg, state, fc, engine, struktur, tonl
         "id": sid, "tag": day_key(), "erstellt": iso(now_utc()), "format": topic["format"], "creator": topic["creator"],
         "thema_id": topic["id"], "titel": meta["youtube_shorts"]["titel"], "video": os.path.relpath(mp4, path()),
         "vorschau": os.path.relpath(vorschau, path()), "dauer_s": q["dauer_s"], "vorlage": tpl["key"],
-        "struktur": struktur, "tonlage": tonlage, "skript_engine": engine, "stimme": voice_engine,
+        "struktur": struktur, "tonlage": tonlage, "dopamin_loop": bool(skr.get("loop_satz")), "skript_engine": engine, "stimme": voice_engine,
         "skript_text": script.speech_text(skr), "skript_segmente": [f"[{s['rolle']}] {s['text']}" for s in skr["segmente"]],
         "skript": skr, "quellen": [{k: x[k] for k in ("id", "herausgeber", "titel", "url", "text", "typ")} for x in quellen],
         "faktencheck": {"ok": fc["ok"], "engine": fc.get("engine"), "probleme": fc["probleme"]},
